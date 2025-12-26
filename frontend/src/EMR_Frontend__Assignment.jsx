@@ -5,7 +5,7 @@ import { Calendar, Clock, User, Video, Phone, Plus, X, Check, Filter } from 'luc
 
 const appointmentService = {
   async getAppointments(filters = {}) {
-    const res = await fetch("http://127.0.0.1:5000/appointments", {
+    const res = await fetch("https://emr-appointment-system.onrender.com/appointments", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(filters)
@@ -14,7 +14,7 @@ const appointmentService = {
   },
 
   async createAppointment(payload) {
-    const res = await fetch("http://127.0.0.1:5000/appointments/create", {
+    const res = await fetch("https://emr-appointment-system.onrender.com/appointments/create", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
@@ -23,7 +23,7 @@ const appointmentService = {
   },
 
   async updateAppointmentStatus(id, status) {
-    const res = await fetch("http://127.0.0.1:5000/appointments/update", {
+    const res = await fetch("https://emr-appointment-system.onrender.com/appointments/update", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, status })
@@ -32,7 +32,7 @@ const appointmentService = {
   },
 
   async deleteAppointment(id) {
-    const res = await fetch("http://127.0.0.1:5000/appointments/delete", {
+    const res = await fetch("https://emr-appointment-system.onrender.com/appointments/delete", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id })
